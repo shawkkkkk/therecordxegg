@@ -3,7 +3,8 @@ import { database } from "./_db.js";
 
 function verifiedContribution(session) {
   const metadata = session.metadata || {};
-  return session.status === "complete" && session.payment_status === "paid" &&
+  return session.livemode === true && session.currency === "usd" &&
+    session.status === "complete" && session.payment_status === "paid" &&
     metadata.campaign === "worldrecordxegg" && metadata.publicConsent === "true" &&
     typeof metadata.donor === "string" && typeof metadata.eggName === "string" &&
     Number.isSafeInteger(session.amount_total) && session.amount_total > 0;
@@ -20,6 +21,7 @@ async function listCompletedSessions() {
     const items = Array.isArray(batch.data) ? batch.data : [];
     sessions.push(...items);
     if (!batch.has_more || items.length === 0) break;
+    if (page === 19) throw Object.assign(new Error("Stripe contribution scan incomplete"), { code: "stripe_pagination_limit" });
     startingAfter = items.at(-1).id;
   }
 
@@ -103,16 +105,24 @@ export default async function handler(request, response) {
     console.error("xmoney_contributions_error", { code: xMoneyResult.reason?.code });
   }
   if (stripeResult.status === "rejected" && xMoneyResult.status === "rejected") {
-    return json(response, 502, { error: "Verified contributions are temporarily unavailable." });
+    return json(response, 502, { error: "Verified contributions are temporarily unavailable.", stripeStatus: "unavailable", xMoneyStatus: "unavailable" });
   }
 
   try {
-    const stripeDonors = stripeResult.status === "fulfilled" ? aggregateContributions(stripeResult.value) : [];
+    const stripeSessions = stripeResult.status === "fulfilled" ? stripeResult.value.filter(verifiedContribution) : null;
+    const stripeDonors = stripeSessions ? aggregateContributions(stripeSessions) : [];
+    const stripeTotalUsd = stripeSessions ? stripeSessions.reduce((sum, session) => sum + session.amount_total, 0) / 100 : null;
     const xMoneyDonors = xMoneyResult.status === "fulfilled" ? xMoneyResult.value : [];
     const donors = [...stripeDonors, ...xMoneyDonors]
       .sort((a, b) => b.amountUsd - a.amountUsd || Date.parse(a.verifiedAt) - Date.parse(b.verifiedAt))
       .slice(0, 10);
-    return json(response, 200, { donors });
+    return json(response, 200, {
+      donors,
+      stripeStatus: stripeSessions ? "ok" : "unavailable",
+      stripePaidCount: stripeSessions ? stripeSessions.length : null,
+      stripeTotalUsd,
+      xMoneyStatus: xMoneyResult.status === "fulfilled" ? "ok" : "unavailable",
+    });
   } catch (error) {
     console.error("contributions_error", { code: error.code, status: error.status });
     return json(response, 502, { error: "Verified contributions are temporarily unavailable." });
