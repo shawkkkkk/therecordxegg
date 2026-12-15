@@ -73,17 +73,17 @@ a { color: inherit; }
 .leaderboard h2 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1; letter-spacing: -.055em; font-weight: 600; }
 .live-dot { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 9px; font-weight: 700; letter-spacing: .11em; }
 .live-dot i { width: 7px; height: 7px; border-radius: 50%; background: #22a447; box-shadow: 0 0 0 4px rgba(34,164,71,.12); }
-.leaderboard-columns { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 10px; padding: 16px 0 10px; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.leaderboard-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 10px; padding: 16px 0 10px; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
 .leaderboard-columns span:last-child { text-align: right; }
 .donor-list { list-style: none; margin: 0; padding: 0; }
-.donor { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 10px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); }
+.donor { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); }
 .donor-main { min-width: 0; display: flex; align-items: center; gap: 12px; }
 .rank { flex: 0 0 24px; font-size: 12px; font-weight: 700; }
 .donor-identity { min-width: 0; }
-.donor-name { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.donor-name { display: block; font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
 .route-badge { display: inline-block; margin-top: 4px; font-size: 8px; font-weight: 700; letter-spacing: .08em; color: var(--ink); text-transform: uppercase; }
-.egg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.donor-amount { font-size: 13px; font-weight: 700; text-align: right; }
+.egg-name { min-width: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.donor-amount { font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
 .donor:first-child { border-top-color: var(--ink); background: linear-gradient(90deg, rgba(242,166,90,.14), transparent); }
 .donor:first-child .rank::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 5px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 .empty-state { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-top: 1px solid var(--line); }
@@ -203,8 +203,8 @@ dialog input:not([type="checkbox"]) { width: 100%; height: 50px; padding: 0 14px
   .campaign-promise { grid-template-columns: 1fr; }
   .leaderboard { padding: 20px; min-height: 580px; }
   .leaderboard-header { flex-direction: column; }
-  .leaderboard-columns { grid-template-columns: 1.35fr .9fr auto; }
-  .donor { grid-template-columns: 1.35fr .9fr auto; }
+  .leaderboard-columns { grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) auto; }
+  .donor { grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) auto; }
   .why-now { padding: 52px 16px; }
   .why-now-heading h2 { font-size: 46px; }
   .why-now-copy p { font-size: 17px; }
@@ -224,4 +224,11 @@ dialog input:not([type="checkbox"]) { width: 100%; height: 50px; padding: 0 14px
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* Keep precise fundraising amounts readable at narrow desktop widths. */
+.impact-metric strong { font-size: clamp(26px, 3.1vw, 42px); }
+@media (min-width: 981px) and (max-width: 1200px) {
+  .impact-metric { padding-inline: 12px; }
+  .impact-metric strong { font-size: clamp(25px, 2.55vw, 34px); }
 }

@@ -1,86 +1,85 @@
 {
-  "updatedAt": "2026-11-25T16:31:00.000Z",
+  "updatedAt": "2026-12-15T14:59:19.000Z",
   "donors": [
     {
-      "donor": "Anonymous X User",
-      "eggName": "mrbeast bald head",
-      "amountUsd": 67690,
-      "route": "xmoney",
+      "donor": "Baldie",
+      "eggName": "MrBeast Bald Head",
+      "amountUsd": 20000,
+      "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:01.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "The Professional",
       "eggName": "GTA 6 Easter Egg",
-      "amountUsd": 50000,
+      "amountUsd": 15000,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:02.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
-      "donor": "Anonymous X User",
+      "donor": "EggHead",
       "eggName": "Egglon Musk",
-      "amountUsd": 42000,
-      "route": "xmoney",
+      "amountUsd": 12345.67,
+      "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:03.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "Sever Casino",
       "eggName": "Sever Online Casino",
-      "amountUsd": 39210,
+      "amountUsd": 10000,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:04.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "@mog",
       "eggName": "Egg Mogged",
-      "amountUsd": 38459,
-      "route": "xmoney",
+      "amountUsd": 5000,
+      "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:05.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "EroMe",
       "eggName": "Cracked",
-      "amountUsd": 36969,
+      "amountUsd": 2000,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:06.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "D2 Cooch",
       "eggName": "Luka doncic left nut",
-      "amountUsd": 25777,
+      "amountUsd": 1750,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:07.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "waitingfor1000x",
       "eggName": "TrainEggWrecksTV",
-      "amountUsd": 13030,
+      "amountUsd": 1500,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:08.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "Geekay Dubai",
       "eggName": "Eggsen Huang",
-      "amountUsd": 10000,
+      "amountUsd": 1250,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:09.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
       "donor": "The Solana Builders",
       "eggName": "Egglana",
-      "amountUsd": 6969,
+      "amountUsd": 1000,
       "route": "site",
       "verified": true,
-      "verifiedAt": "2026-11-21T20:00:10.000Z"
+      "verifiedAt": "2026-12-15T14:59:19.000Z"
     }
-  ],
-  "totalRaisedUsd": 371321
+  ]
 }

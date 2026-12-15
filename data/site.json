@@ -5,7 +5,7 @@
   "currentLikes": null,
   "recordTarget": 6700001,
   "recordTargetLabel": "6.7M+",
-  "showLeaderboard": false,
+  "showLeaderboard": true,
   "showImpact": false,
   "xMoneyPaused": true
 }

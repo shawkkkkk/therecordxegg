@@ -89,7 +89,7 @@
           <div>
             <h2>Every dollar pushes the egg further.</h2>
             <p>World Record X Egg is a <strong>501(c)(3) nonprofit charity</strong>. After non-refundable Stripe payment-processing fees, 100% of every verified donation made through this site will be donated to support the <a href="https://www.wfp.org/" target="_blank" rel="noopener noreferrer">UN World Food Programme (WFP)</a>. No donation funds paid engagement boosts, purchased likes, bots, or any other campaign promotion.</p>
-            <p class="promise-winner">When the record is officially broken, the largest verified contributor will choose the egg’s permanent campaign name. The name will appear on this website and wherever the World Record X Egg is presented.</p>
+            <p class="promise-winner">If the record is officially broken by December 25, 2026, the largest verified contributor at the time of the record break will choose the egg’s permanent campaign name. If we do not break the record by December 25, the contributor who has donated the most by that date will name the egg instead. The winning name will appear on this website and wherever the World Record X Egg is presented.</p>
             <p>This 100% charitable allocation applies to net donations received both before and after the record is broken.</p>
           </div>
         </aside>
@@ -106,7 +106,7 @@
 
         <div class="leaderboard-columns" aria-hidden="true">
           <span>RANK / EGG NAME</span>
-          <span>DONOR / METHOD</span>
+          <span>DONOR</span>
           <span>AMOUNT</span>
         </div>
         <ol class="donor-list" id="donor-list" aria-live="polite"></ol>
@@ -115,7 +115,7 @@
           <h3>The podium is empty.</h3>
           <p>Be the first verified contributor and put your egg name at number one.</p>
         </div>
-        <p class="leaderboard-note">Only settled, verified contributions appear here. Ties are ranked by the earliest verified payment.</p>
+        <p class="leaderboard-note">Only settled, verified contributions appear here. Ties are resolved using verified payment records.</p>
       </aside>
     </main>
 
@@ -163,7 +163,7 @@
       <div class="steps">
         <article><span>01</span><h3>Like the post</h3><p>One real person. One real like. Share it if the egg deserves the record.</p></article>
         <article><span>02</span><h3>Back the campaign</h3><p>100% of net donations supports the UN World Food Programme.</p></article>
-        <article><span>03</span><h3>Name the egg</h3><p>The largest verified contributor at record break chooses its permanent name.</p></article>
+        <article><span>03</span><h3>Name the egg</h3><p>The largest verified contributor when we break the record names the egg. If we do not break it by December 25, 2026, the largest verified contributor by that date wins.</p></article>
       </div>
     </section>
 
@@ -219,7 +219,7 @@
           <input id="egg-name" name="eggName" maxlength="32" required placeholder="Eggward" />
         </div>
 
-        <label class="consent-row"><input id="public-consent" type="checkbox" required /><span>I consent to displaying my public name, proposed egg name, contribution amount, and payment route on the leaderboard.</span></label>
+        <label class="consent-row"><input id="public-consent" type="checkbox" required /><span>I consent to displaying my public name, proposed egg name, and contribution amount on the leaderboard.</span></label>
 
         <button class="button button-primary checkout-button" id="checkout-button" type="submit">CONTINUE WITH STRIPE <span aria-hidden="true">→</span></button>
         <p class="form-status" id="form-status" role="status"></p>

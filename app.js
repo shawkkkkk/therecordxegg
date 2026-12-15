@@ -41,7 +41,7 @@ function formatLikes(value) {
 }
 
 function formatCurrency(value) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 }
 
 function renderSite() {
@@ -110,10 +110,7 @@ function renderLeaderboard() {
     const name = document.createElement("span");
     name.className = "donor-name";
     name.textContent = donor.donor.trim();
-    const route = document.createElement("span");
-    route.className = "route-badge";
-    route.textContent = donor.route === "xmoney" ? "𝕏 MONEY" : "STRIPE";
-    identity.append(name, route);
+    identity.append(name);
 
     const amount = document.createElement("span");
     amount.className = "donor-amount";
