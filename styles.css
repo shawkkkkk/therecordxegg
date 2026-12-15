@@ -236,10 +236,10 @@ dialog input:not([type="checkbox"]) { width: 100%; height: 50px; padding: 0 14px
 
 /* Expandable crypto donation addresses */
 .crypto-donations { min-width: 0; }
-.crypto-summary { width: 100%; justify-content: space-between; list-style: none; }
+.crypto-summary { width: 100%; justify-content: center; list-style: none; }
 .crypto-summary::-webkit-details-marker { display: none; }
 .crypto-summary::marker { content: ""; }
-.crypto-toggle::before { content: "+"; font-size: 21px; font-weight: 500; }
+.crypto-toggle::before { content: "+"; font-size: 17px; line-height: 1; font-weight: 700; }
 .crypto-donations[open] .crypto-toggle::before { content: "−"; }
 .crypto-donations[open] .crypto-summary { background: var(--soft); }
 .crypto-wallets { min-width: 0; padding: 18px 20px 14px; border: 1px solid var(--ink); border-top: 0; }
