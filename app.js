@@ -69,16 +69,14 @@ function validDonor(item) {
 
 function renderImpact() {
   const tracker = $(".impact-tracker");
-  if (state.site?.showImpact === false) {
+  if (state.site?.showImpact === false || !Number.isFinite(state.totalRaisedUsd) || state.totalRaisedUsd < 0) {
     tracker.hidden = true;
     return;
   }
 
   tracker.hidden = false;
-  const leaderboardTotal = state.leaderboard.filter(validDonor).reduce((sum, donor) => sum + donor.amountUsd, 0);
-  const totalRaised = Number.isFinite(state.totalRaisedUsd) && state.totalRaisedUsd >= 0 ? state.totalRaisedUsd : leaderboardTotal;
-  const wfpAllocation = totalRaised;
-  const estimatedMeals = Math.floor(wfpAllocation * 3.5);
+  const totalRaised = state.totalRaisedUsd;
+  const estimatedMeals = Math.floor(Math.round(totalRaised * 100) / 80);
   $("#total-raised").textContent = formatCurrency(totalRaised);
   $("#estimated-meals").textContent = new Intl.NumberFormat("en-US").format(estimatedMeals);
 }
@@ -132,7 +130,7 @@ async function loadData() {
     const leaderboard = await leaderboardResponse.json();
     state.site = site;
     const staticDonors = Array.isArray(leaderboard.donors) ? leaderboard.donors : [];
-    state.totalRaisedUsd = Number(leaderboard.totalRaisedUsd);
+    state.totalRaisedUsd = typeof leaderboard.totalRaisedUsd === "number" ? leaderboard.totalRaisedUsd : null;
     const stripeLeaderboard = stripeResponse?.ok ? await stripeResponse.json() : { donors: [] };
     const stripeDonors = Array.isArray(stripeLeaderboard.donors) ? stripeLeaderboard.donors : [];
     state.leaderboard = [...staticDonors, ...stripeDonors];

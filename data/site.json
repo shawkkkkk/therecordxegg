@@ -6,6 +6,6 @@
   "recordTarget": 6700001,
   "recordTargetLabel": "6.7M+",
   "showLeaderboard": true,
-  "showImpact": false,
+  "showImpact": true,
   "xMoneyPaused": true
 }

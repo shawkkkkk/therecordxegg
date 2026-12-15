@@ -46,6 +46,7 @@ a { color: inherit; }
 .payment-timing-note { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
 
 .impact-tracker { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); background: var(--white); }
+.impact-tracker[hidden] { display: none; }
 .impact-metric { min-width: 0; padding: 22px 24px 20px; display: grid; gap: 7px; }
 .impact-metric + .impact-metric { border-left: 1px solid var(--ink); }
 .impact-metric strong { overflow: hidden; color: var(--ink); font-size: clamp(30px, 4vw, 48px); line-height: .95; letter-spacing: -.055em; text-overflow: ellipsis; white-space: nowrap; }

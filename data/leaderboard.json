@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T14:59:19.000Z",
+  "updatedAt": "2026-12-15T15:13:06.606Z",
   "donors": [
     {
       "donor": "Baldie",
@@ -28,7 +28,7 @@
     {
       "donor": "Sever Casino",
       "eggName": "Sever Online Casino",
-      "amountUsd": 10000,
+      "amountUsd": 5000,
       "route": "site",
       "verified": true,
       "verifiedAt": "2026-12-15T14:59:19.000Z"
@@ -36,7 +36,7 @@
     {
       "donor": "@mog",
       "eggName": "Egg Mogged",
-      "amountUsd": 5000,
+      "amountUsd": 2000,
       "route": "site",
       "verified": true,
       "verifiedAt": "2026-12-15T14:59:19.000Z"
@@ -44,7 +44,7 @@
     {
       "donor": "EroMe",
       "eggName": "Cracked",
-      "amountUsd": 2000,
+      "amountUsd": 1750,
       "route": "site",
       "verified": true,
       "verifiedAt": "2026-12-15T14:59:19.000Z"
@@ -76,10 +76,11 @@
     {
       "donor": "The Solana Builders",
       "eggName": "Egglana",
-      "amountUsd": 1000,
+      "amountUsd": 1250,
       "route": "site",
       "verified": true,
       "verifiedAt": "2026-12-15T14:59:19.000Z"
     }
-  ]
+  ],
+  "totalRaisedUsd": 66321.23
 }
