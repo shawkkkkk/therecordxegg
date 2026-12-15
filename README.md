@@ -60,6 +60,12 @@ The owner workspace is available at `/admin`. It is protected by an eight-hour, 
 
 The schema is tracked in `migrations/001_xmoney_contributions.sql`.
 
+## Crypto donations
+
+The homepage displays the owner-supplied Solana and EVM wallet addresses and allows visitors to copy them. This is a direct-transfer donation option, not a Stripe checkout or automatic blockchain integration. Confirm the intended receiving network and wallet-supported assets.
+
+Before manually adding a crypto contribution to `data/leaderboard.json`, verify final settlement on the intended chain, record the transaction hash and network privately, confirm its USD value at receipt and public-display consent, and obtain the donor's public name and proposed egg name. Use route `solana` or `evm`, set `verified: true` and `verifiedAt` only after verification, and account for the contribution once in the manual total. Never add a duplicate transaction. Crypto contributions are not automatically included in the impact total or leaderboard.
+
 ## Automatic X like count
 
 The browser reads campaign configuration from `/api/site-status`. When `X_BEARER_TOKEN` is configured and the X post ID is present in `data/site.json` (or `X_POST_ID`), the endpoint requests `public_metrics.like_count` from the official X API. Results are cached for five minutes to control API usage. Without those credentials, it safely falls back to the verified manual count in `data/site.json`.

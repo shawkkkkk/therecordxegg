@@ -70,6 +70,31 @@
               <span>DONATE WITH STRIPE</span>
             </button>
           </div>
+          <details class="crypto-donations">
+            <summary class="button button-secondary crypto-summary">
+              <span>DONATE WITH CRYPTO</span><span class="crypto-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="crypto-wallets">
+              <h2>Crypto donations</h2>
+              <div class="wallet-entry">
+                <div class="wallet-heading"><h3>Solana</h3><span>Solana network</span></div>
+                <div class="wallet-address-row">
+                  <code id="solana-address" class="wallet-address">FNiupEQJhvJx8FSAvgWzeYFbE2P4cAnmS99vXcvTBsx6</code>
+                  <button type="button" class="copy-wallet" data-wallet="solana-address" aria-label="Copy Solana wallet address">COPY</button>
+                </div>
+              </div>
+              <div class="wallet-entry">
+                <div class="wallet-heading"><h3>EVM</h3><span>EVM-compatible address</span></div>
+                <div class="wallet-address-row">
+                  <code id="evm-address" class="wallet-address">0x7a82525f7bb9c71871d39073552902Be0eC0FCC9</code>
+                  <button type="button" class="copy-wallet" data-wallet="evm-address" aria-label="Copy EVM wallet address">COPY</button>
+                </div>
+              </div>
+              <p class="crypto-note">Confirm the network and recipient address in your wallet before sending. Only send assets supported by the receiving wallet. Crypto transfers are generally irreversible.</p>
+              <p class="crypto-note">Crypto donations are verified manually before being included in verified totals or the naming leaderboard. Keep your transaction hash and confirm that the campaign supports your chosen EVM network before sending.</p>
+              <p class="copy-status" id="wallet-copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </details>
         </div>
 
         <section class="impact-tracker" aria-label="Campaign impact" hidden>
@@ -88,7 +113,7 @@
           <span class="promise-icon" aria-hidden="true"></span>
           <div>
             <h2>Every dollar pushes the egg further.</h2>
-            <p>World Record X Egg is a <strong>501(c)(3) nonprofit charity</strong>. After non-refundable Stripe payment-processing fees, 100% of every verified donation made through this site will be donated to support the <a href="https://www.wfp.org/" target="_blank" rel="noopener noreferrer">UN World Food Programme (WFP)</a>. No donation funds paid engagement boosts, purchased likes, bots, or any other campaign promotion.</p>
+            <p>World Record X Egg is a <strong>501(c)(3) nonprofit charity</strong>. After applicable payment-processing or transaction fees, 100% of every verified donation made through this site will be donated to support the <a href="https://www.wfp.org/" target="_blank" rel="noopener noreferrer">UN World Food Programme (WFP)</a>. No donation funds paid engagement boosts, purchased likes, bots, or any other campaign promotion.</p>
             <p class="promise-winner">If the record is officially broken by December 25, 2026, the largest verified contributor at the time of the record break will choose the egg’s permanent campaign name. If we do not break the record by December 25, the contributor who has donated the most by that date will name the egg instead. The winning name will appear on this website and wherever the World Record X Egg is presented.</p>
             <p>This 100% charitable allocation applies to net donations received both before and after the record is broken.</p>
           </div>
@@ -127,7 +152,7 @@
         </div>
         <div class="why-now-copy">
           <p>When the original egg challenge took over the internet in 2019, the UN estimated that about <a href="https://www.fao.org/fileadmin/templates/cfs/CFS53/Plenary_documents/Inf.15_SOFI_Report/EN_compiled.pdf" target="_blank" rel="noopener noreferrer">584 million people faced hunger</a>. In 2024, that estimate reached <a href="https://www.fao.org/newsroom/detail/global-hunger-declines--but-rises-in-africa-and-western-asia--un-report/" target="_blank" rel="noopener noreferrer">673 million</a>—roughly 89 million more.</p>
-          <p>Unlike Instagram in 2019, X is built around real-time public conversation and sharing. That makes it a natural place to rally people around a public record attempt while turning attention into support for the World Food Programme through secure Stripe donations on this site.</p>
+          <p>Unlike Instagram in 2019, X is built around real-time public conversation and sharing. That makes it a natural place to rally people around a public record attempt while turning attention into support for the World Food Programme through Stripe and crypto donations on this site.</p>
         </div>
       </div>
 

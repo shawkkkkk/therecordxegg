@@ -60,7 +60,7 @@ function renderSite() {
 }
 
 function validDonor(item) {
-  return item && item.verified === true && ["xmoney", "site"].includes(item.route) &&
+  return item && item.verified === true && ["xmoney", "site", "solana", "evm"].includes(item.route) &&
     typeof item.donor === "string" && item.donor.trim().length > 0 && item.donor.length <= 32 &&
     typeof item.eggName === "string" && item.eggName.trim().length > 0 && item.eggName.length <= 32 &&
     Number.isFinite(item.amountUsd) && item.amountUsd > 0 &&
@@ -251,6 +251,20 @@ async function showPaymentResult() {
   }
   window.history.replaceState({}, "", `${window.location.pathname}${window.location.hash}`);
 }
+
+document.querySelectorAll(".copy-wallet").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const address = document.getElementById(button.dataset.wallet);
+    const status = $("#wallet-copy-status");
+    if (!address || !status) return;
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      status.textContent = `${button.dataset.wallet === "solana-address" ? "Solana" : "EVM"} address copied.`;
+    } catch {
+      status.textContent = "Could not copy automatically. Select the address and copy it manually.";
+    }
+  });
+});
 
 $("#year").textContent = new Date().getFullYear();
 showPaymentResult();
