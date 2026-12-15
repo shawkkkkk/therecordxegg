@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:13:06.606Z",
+  "updatedAt": "2026-12-15T17:06:33.030Z",
   "donors": [
     {
       "donor": "Baldie",
@@ -58,6 +58,14 @@
       "verifiedAt": "2026-12-15T14:59:19.000Z"
     },
     {
+      "donor": "PumpFun",
+      "eggName": "$EGG",
+      "amountUsd": 1750,
+      "route": "site",
+      "verified": true,
+      "verifiedAt": "2026-12-15T17:06:33.030Z"
+    },
+    {
       "donor": "waitingfor1000x",
       "eggName": "TrainEggWrecksTV",
       "amountUsd": 1500,
@@ -82,5 +90,5 @@
       "verifiedAt": "2026-12-15T14:59:19.000Z"
     }
   ],
-  "totalRaisedUsd": 66321.23
+  "totalRaisedUsd": 68071.23
 }
