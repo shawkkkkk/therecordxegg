@@ -130,9 +130,15 @@ async function loadData() {
     const leaderboard = await leaderboardResponse.json();
     state.site = site;
     const staticDonors = Array.isArray(leaderboard.donors) ? leaderboard.donors : [];
-    state.totalRaisedUsd = typeof leaderboard.totalRaisedUsd === "number" ? leaderboard.totalRaisedUsd : null;
+    const manualTotalUsd = typeof leaderboard.totalRaisedUsd === "number" ? leaderboard.totalRaisedUsd : null;
     const stripeLeaderboard = stripeResponse?.ok ? await stripeResponse.json() : { donors: [] };
     const stripeDonors = Array.isArray(stripeLeaderboard.donors) ? stripeLeaderboard.donors : [];
+    // Manual entries and the manual baseline exclude live Stripe checkout receipts.
+    const stripeTotalUsd = stripeLeaderboard.stripeStatus === "ok" && Number.isFinite(stripeLeaderboard.stripeTotalUsd)
+      ? stripeLeaderboard.stripeTotalUsd : null;
+    state.totalRaisedUsd = manualTotalUsd !== null && stripeTotalUsd !== null
+      ? (Math.round(manualTotalUsd * 100) + Math.round(stripeTotalUsd * 100)) / 100
+      : manualTotalUsd;
     state.leaderboard = [...staticDonors, ...stripeDonors];
     renderSite();
     renderImpact();
@@ -242,6 +248,7 @@ async function showPaymentResult() {
       const response = await fetch(`/api/checkout-status?session_id=${encodeURIComponent(sessionId || "")}`, { cache: "no-store" });
       const payload = await response.json();
       if (!response.ok) throw new Error("Unverified checkout");
+      if (payload.status === "paid") await loadData();
       banner.textContent = payload.status === "paid"
         ? "Payment confirmed. Your verified contribution will appear on the leaderboard."
         : "Payment submitted. Your leaderboard entry appears after Stripe confirms settlement.";
@@ -267,5 +274,4 @@ document.querySelectorAll(".copy-wallet").forEach((button) => {
 });
 
 $("#year").textContent = new Date().getFullYear();
-showPaymentResult();
-loadData();
+loadData().then(showPaymentResult);
